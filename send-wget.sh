@@ -3,7 +3,7 @@ set -euo pipefail
 
 wget --quiet --content-on-error --output-document=- \
   --method=POST \
-  --header="Authorization: Bearer YOUR_API_KEY" \
+  --header="Authorization: Bearer ${AIRBOX_API_KEY:?set AIRBOX_API_KEY}" \
   --header="Idempotency-Key: order-1042" \
   --header="Content-Type: application/json" \
   --body-data='{
@@ -14,4 +14,4 @@ wget --quiet --content-on-error --output-document=- \
         "body": "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm."
     }
 }' \
-  https://crm.fintelligence.kz/api/v1/messages
+  "${AIRBOX_API_URL:?set AIRBOX_API_URL}"/v1/messages

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-http POST https://crm.fintelligence.kz/api/v1/messages \
-  "Authorization:Bearer YOUR_API_KEY" \
+http POST "${AIRBOX_API_URL:?set AIRBOX_API_URL}"/v1/messages \
+  "Authorization:Bearer ${AIRBOX_API_KEY:?set AIRBOX_API_KEY}" \
   "Idempotency-Key:order-1042" \
   "Content-Type:application/json" \
   <<< '{
