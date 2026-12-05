@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-http POST "${AIRBOX_API_URL:?set AIRBOX_API_URL}"/v1/messages \
+http POST "${AIRBOX_API_URL:-https://api.airbox.kz}"/v1/messages \
   "Authorization:Bearer ${AIRBOX_API_KEY:?set AIRBOX_API_KEY}" \
   "Idempotency-Key:order-1042" \
   "Content-Type:application/json" \

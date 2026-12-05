@@ -14,4 +14,4 @@ wget --quiet --content-on-error --output-document=- \
         "body": "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm."
     }
 }' \
-  "${AIRBOX_API_URL:?set AIRBOX_API_URL}"/v1/messages
+  "${AIRBOX_API_URL:-https://api.airbox.kz}"/v1/messages
